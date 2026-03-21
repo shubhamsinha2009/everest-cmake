@@ -14,9 +14,13 @@
             "type": "shell",
             "command": "cd build-chargesom && make -j$(nproc)",
             "group": "build",
-            "problemMatcher": [
-                "$gcc"
-            ],
+            "problemMatcher": {
+                "base": "$gcc",
+                "fileLocation": [
+                    "relative",
+                    "${workspaceFolder}/build-chargesom"
+                ]
+            },
             "detail": "Build all modules for Charge SOM platform."
         },
         {
@@ -24,9 +28,13 @@
             "type": "shell",
             "command": "cd build-chargesom && make ${fileBasenameNoExtension} -j$(nproc)",
             "group": "build",
-            "problemMatcher": [
-                "$gcc"
-            ],
+            "problemMatcher": {
+                "base": "$gcc",
+                "fileLocation": [
+                    "relative",
+                    "${workspaceFolder}/build-chargesom"
+                ]
+            },
             "detail": "Build the currently open module for Charge SOM platform."
         }
     ]
