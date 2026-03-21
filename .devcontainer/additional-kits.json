@@ -1,0 +1,6 @@
+[
+  {
+    "name": "Charge SOM (aarch64)",
+    "toolchainFile": "/workspace/.devcontainer/toolchain-chargesom.cmake"
+  }
+]

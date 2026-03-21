@@ -1,0 +1,6 @@
+sysroot/
+build_*/
+.devcontainer/build-*/
+*.o
+*.a
+*.so

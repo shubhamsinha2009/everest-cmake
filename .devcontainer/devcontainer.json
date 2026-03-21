@@ -1,0 +1,34 @@
+{
+  "name": "EVerest Umbrella Workspace",
+  "dockerComposeFile": [
+    "../docker-compose.yml"
+  ],
+  "service": "devcontainer",
+  "workspaceFolder": "/workspace",
+  "initializeCommand": "bash .devcontainer/setup-deps.sh",
+  "postCreateCommand": "bash .devcontainer/post-setup.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-vscode.cmake-tools",
+        "ms-python.python",
+        "twxs.cmake",
+        "eamodio.gitlens",
+        "mhutchie.git-graph"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/workspace/repos/everest-core/build/venv/bin/python",
+        "cmake.sourceDirectory": "/workspace",
+        "cmake.configureOnOpen": true,
+        "cmake.buildDirectory": "${workspaceFolder}/build_${buildType}",
+        "cmake.configureArgs": [
+          "-Deverest-cmake_DIR=/workspace/repos/everest-cmake"
+        ],
+        "cmake.additionalKits": [
+          ".devcontainer/additional-kits.json"
+        ]
+      }
+    }
+  }
+}

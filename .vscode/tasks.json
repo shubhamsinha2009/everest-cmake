@@ -1,0 +1,33 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Charge SOM: Configure Cross-Compile",
+            "type": "shell",
+            "command": "mkdir -p build-chargesom && cd build-chargesom && cmake -DCMAKE_TOOLCHAIN_FILE=../.devcontainer/toolchain-chargesom.cmake -DCMAKE_INSTALL_PREFIX=/usr -DCMAKE_INSTALL_BINDIR:PATH=/usr/bin -DCMAKE_INSTALL_SBINDIR:PATH=/usr/sbin -DCMAKE_INSTALL_LIBEXECDIR:PATH=/usr/libexec -DCMAKE_INSTALL_SYSCONFDIR:PATH=/etc -DCMAKE_INSTALL_SHAREDSTATEDIR:PATH=/var/share -DCMAKE_INSTALL_LOCALSTATEDIR:PATH=/var -DCMAKE_INSTALL_LIBDIR:PATH=/usr/lib ..",
+            "group": "build",
+            "problemMatcher": [],
+            "detail": "Configure the project for cross-compilation for Charge SOM platform."
+        },
+        {
+            "label": "Charge SOM: Build All Modules",
+            "type": "shell",
+            "command": "cd build-chargesom && make -j$(nproc)",
+            "group": "build",
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "detail": "Build all modules for Charge SOM platform."
+        },
+        {
+            "label": "Charge SOM: Build Current Module",
+            "type": "shell",
+            "command": "cd build-chargesom && make ${fileBasenameNoExtension} -j$(nproc)",
+            "group": "build",
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "detail": "Build the currently open module for Charge SOM platform."
+        }
+    ]
+}
