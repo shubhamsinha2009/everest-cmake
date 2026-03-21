@@ -39,8 +39,8 @@ function exec_env() {
     [ "$target" == "host" ] && target="local"
 
     case "$target" in
-        "local")     bash "$EV_ROOT/tools/ev-core/local/$mod.sh" "$@" ;;
-        "container") bash "$EV_ROOT/tools/ev-core/container/$mod.sh" "$@" ;;
+        "local")     bash "$EV_ROOT/tools/ev-core/local/$mod.sh" "$mod" "$@" ;;
+        "container") bash "$EV_ROOT/tools/ev-core/container/$mod.sh" "$mod" "$@" ;;
         "all")
             ev_log "Running full Hybrid Setup..."
             bash "$EV_ROOT/tools/ev-core/local/setup.sh"

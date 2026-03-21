@@ -14,13 +14,7 @@
             "type": "shell",
             "command": "./ev build all chargesom",
             "group": "build",
-            "problemMatcher": {
-                "base": "$gcc",
-                "fileLocation": [
-                    "relative",
-                    "${workspaceFolder}/build-chargesom"
-                ]
-            },
+            "problemMatcher": "$gcc",
             "detail": "Build all modules for Charge SOM platform (via ev CLI)."
         },
         {
@@ -28,13 +22,7 @@
             "type": "shell",
             "command": "./ev build ${fileBasenameNoExtension} chargesom",
             "group": "build",
-            "problemMatcher": {
-                "base": "$gcc",
-                "fileLocation": [
-                    "relative",
-                    "${workspaceFolder}/build-chargesom"
-                ]
-            },
+            "problemMatcher": "$gcc",
             "detail": "Build the currently open module for Charge SOM platform."
         }
     ]
