@@ -1,0 +1,71 @@
+#!/bin/bash
+# ev: The Unified EVerest Developer CLI (Environmental Abstraction)
+
+set -e
+
+# Load Common Library
+LIB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/tools/ev-core/common/lib" && pwd)"
+source "$LIB_DIR/env.sh"
+
+function show_help() {
+    echo "Usage: ./ev <command> [options]"
+    echo ""
+    echo "Environment: $EV_ENV"
+    echo ""
+    echo "Commands:"
+    echo "  setup [target]    Automatic environment setup (target: host|container|all)"
+    echo "  build [args]      Build the project (detects current environment)"
+    echo "  configure [args]  Configure the build system (detects current environment)"
+    echo "  clean             Remove build artifacts"
+    echo "  status            Check environment and version info"
+}
+
+COMMAND="$1"
+shift || true
+
+# Helper to execute environment-specific logic
+function exec_env() {
+    local mod="$1"
+    shift
+    local target="${EV_ENV}"
+    
+    # Check if the next argument is a specific environment override
+    if [[ "$mod" == "setup" ]] && [[ "$1" =~ ^(host|local|container|all)$ ]]; then
+        target="$1"
+        shift
+    fi
+
+    # Normalize target name
+    [ "$target" == "host" ] && target="local"
+
+    case "$target" in
+        "local")     bash "$EV_ROOT/tools/ev-core/local/$mod.sh" "$@" ;;
+        "container") bash "$EV_ROOT/tools/ev-core/container/$mod.sh" "$@" ;;
+        "all")
+            ev_log "Running full Hybrid Setup..."
+            bash "$EV_ROOT/tools/ev-core/local/setup.sh"
+            bash "$EV_ROOT/tools/ev-core/container/setup.sh"
+            ;;
+        *) ev_error "Unknown environment: $target"; exit 1 ;;
+    esac
+}
+
+case "$COMMAND" in
+    "setup")     exec_env setup "$@" ;;
+    "build")     exec_env build "$@" ;;
+    "configure") exec_env build configure "$@" ;;
+    "clean")     exec_env build clean "$@" ;;
+    "status")
+        ev_log "Workspace:  EVerest Umbrella"
+        ev_log "Environment: $EV_ENV"
+        ev_log "Root:        $EV_ROOT"
+        if [ -f "$EV_ROOT/tools/ev-core/common/versions.sh" ]; then
+            source "$EV_ROOT/tools/ev-core/common/versions.sh"
+            ev_log "Version:     $CHARGESOM_VERSION"
+        fi
+        ;;
+    *)
+        show_help
+        exit 1
+        ;;
+esac

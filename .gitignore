@@ -1,6 +1,26 @@
+# EVerest Workspace Exclusions
 sysroot/
-build_*/
-.devcontainer/build-*/
+build*/
+**/build/
+out/
+bin/
+
+# Python Environments
+.venv/
+venv/
+.python-version
+__pycache__/
+*.pyc
+
+# IDE and Environment
+.env
+.cache/
+.vscode/ipch/
+.vscode/*.log
+*.swp
+*.bak
+
+# Compiled artifacts
 *.o
 *.a
 *.so
