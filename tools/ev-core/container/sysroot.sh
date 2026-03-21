@@ -3,7 +3,7 @@
 
 set -e
 
-PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
 SYSROOT_DIR="$PROJECT_ROOT/sysroot/chargesom"
 # Load centralized versions
 # Look in ../common/versions.sh relative to this script
@@ -91,11 +91,12 @@ if [ ! -d "$SYSROOT_DIR/usr" ]; then
     if [ -f "$EXT4_PATH" ]; then
         echo "Attempting to extract $EXT4_PATH..."
         
-        # Check if it's a SquashFS image first (as discovered)
-        if 7z l "$EXT4_PATH" 2>/dev/null | grep -i "SquashFS" > /dev/null || file "$EXT4_PATH" | grep -i "SquashFS" > /dev/null; then
+        # Check if it's a SquashFS image
+        if file "$EXT4_PATH" | grep -i "SquashFS" > /dev/null; then
             echo "Detected SquashFS image. Using unsquashfs..."
+            unsquashfs -f -l "$EXT4_PATH" > /dev/null 2>&1 || { echo "WARNING: SquashFS detection false positive. Falling back..."; false; } && \
             unsquashfs -f -d "$SYSROOT_DIR" "$EXT4_PATH"
-        else
+        fi
             ZIP_CMD="7z"
             if ! command -v 7z > /dev/null 2>&1 && command -v 7zz > /dev/null 2>&1; then
                 ZIP_CMD="7zz"
