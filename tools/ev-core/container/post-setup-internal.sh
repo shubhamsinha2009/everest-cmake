@@ -25,8 +25,9 @@ fi
 
 # 3. Setup Charge SOM Sysroot for Cross-Compilation
 echo "Setting up Charge SOM Sysroot..."
-bash /workspace/.devcontainer/setup-sysroot.sh
-bash /workspace/.devcontainer/fix-symlinks.sh
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+bash "$SCRIPT_DIR/sysroot.sh"
+bash "$SCRIPT_DIR/fix-symlinks.sh"
 
 # 4. Fix CPM Cache Permissions
 echo "Ensuring CPM cache permissions..."

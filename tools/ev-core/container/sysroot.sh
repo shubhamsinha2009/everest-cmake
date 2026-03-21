@@ -6,10 +6,12 @@ set -e
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SYSROOT_DIR="$PROJECT_ROOT/sysroot/chargesom"
 # Load centralized versions
-if [ -f "$(dirname "${BASH_SOURCE[0]}")/everest-versions.sh" ]; then
-    source "$(dirname "${BASH_SOURCE[0]}")/everest-versions.sh"
+# Look in ../common/versions.sh relative to this script
+VERSIONS_FILE="$(cd "$(dirname "${BASH_SOURCE[0]}")/../common" && pwd)/versions.sh"
+if [ -f "$VERSIONS_FILE" ]; then
+    source "$VERSIONS_FILE"
 else
-    echo "ERROR: .devcontainer/everest-versions.sh not found!"
+    echo "ERROR: tools/ev-core/common/versions.sh not found!"
     exit 1
 fi
 
