@@ -6,7 +6,7 @@
   "service": "devcontainer",
   "workspaceFolder": "/workspace",
   "initializeCommand": "bash .devcontainer/setup-deps.sh",
-  "postCreateCommand": "bash .devcontainer/post-setup.sh",
+  "postCreateCommand": "bash tools/ev-core/container/setup.sh",
   "forwardPorts": [1883, 9001],
   "customizations": {
     "vscode": {
