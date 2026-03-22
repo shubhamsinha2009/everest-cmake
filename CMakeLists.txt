@@ -7,6 +7,11 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Provide path to everest-cmake which is now in the root directory
 set(everest-cmake_DIR "${CMAKE_SOURCE_DIR}/everest-cmake" CACHE PATH "Path to everest-cmake")
+set(CMAKE_MODULE_PATH "${everest-cmake_DIR}" "${everest-cmake_DIR}/cmake" ${CMAKE_MODULE_PATH})
+
+# Manually include CPM to ensure it's available globally for all subprojects
+# This fixes the "Unknown command CPMAddPackage" error without touching submodules.
+include("${everest-cmake_DIR}/3rd_party/CPM.cmake")
 
 # Force internal build virtual environments into the build directory
 # This keeps the workspace root clean of build artifacts.
