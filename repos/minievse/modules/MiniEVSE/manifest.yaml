@@ -1,0 +1,14 @@
+description: MiniEVSE template module
+config:
+  config_tutorial_switch:
+    description: A boolean configuration parameter.
+    type: boolean
+    default: false
+provides:
+  main:
+    interface: interface_minievse
+    description: Implementation of the MiniEVSE interface.
+metadata:
+  license: https://opensource.org/licenses/Apache-2.0
+  authors:
+    - User

@@ -1,0 +1,7 @@
+description: The interface of the MiniEVSE project.
+cmds:
+  get_status:
+    description: Returns the current status of the MiniEVSE.
+    result:
+      description: A string representing the status (e.g., "IDLE", "CHARGING").
+      type: string

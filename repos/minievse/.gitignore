@@ -1,0 +1,22 @@
+# Build directories
+build/
+build-chargesom/
+dist/
+bin/
+
+# IDE files
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.pyc
+venv/
+
+# EVerest temporary files
+*.log
+config.yaml.bak
+
+# OS files
+.DS_Store
+Thumbs.db

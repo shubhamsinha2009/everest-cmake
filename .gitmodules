@@ -4,9 +4,6 @@
 [submodule "repos/everest-chargebyte"]
 	path = repos/everest-chargebyte
 	url = https://github.com/shubhamsinha2009/everest-chargebyte.git
-[submodule "repos/minievse"]
-	path = repos/minievse
-	url = https://github.com/shubhamsinha2009/minievse.git
 [submodule "repos/everest-cmake"]
 	path = repos/everest-cmake
 	url = https://github.com/EVerest/everest-cmake.git
