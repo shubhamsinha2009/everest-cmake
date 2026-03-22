@@ -39,12 +39,12 @@ function exec_env() {
     [ "$target" == "host" ] && target="local"
 
     case "$target" in
-        "local")     bash "$EV_ROOT/tools/ev-core/local/$mod.sh" "$mod" "$@" ;;
-        "container") bash "$EV_ROOT/tools/ev-core/container/$mod.sh" "$mod" "$@" ;;
+        "local")     bash "$EV_ROOT/tools/ev-core/local/$mod.sh" "$@" ;;
+        "container") bash "$EV_ROOT/tools/ev-core/container/$mod.sh" "$@" ;;
         "all")
             ev_log "Running full Hybrid Setup..."
-            bash "$EV_ROOT/tools/ev-core/local/setup.sh"
-            bash "$EV_ROOT/tools/ev-core/container/setup.sh"
+            bash "$EV_ROOT/tools/ev-core/local/setup.sh" "$@"
+            bash "$EV_ROOT/tools/ev-core/container/setup.sh" "$@"
             ;;
         *) ev_error "Unknown environment: $target"; exit 1 ;;
     esac
@@ -52,7 +52,7 @@ function exec_env() {
 
 case "$COMMAND" in
     "setup")     exec_env setup "$@" ;;
-    "build")     exec_env build "$@" ;;
+    "build")     exec_env build build "$@" ;;
     "configure") exec_env build configure "$@" ;;
     "clean")     exec_env build clean "$@" ;;
     "status")

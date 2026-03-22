@@ -3,8 +3,8 @@
 
 set -e
 
-# Use the first argument as target dir, fallback to /workspace/sysroot/chargesom
-TARGET_DIR="${1:-/workspace/sysroot/chargesom}"
+# Use the first argument as target dir, fallback to /opt/everest/sysroot/chargesom
+TARGET_DIR="${1:-/opt/everest/sysroot/chargesom}"
 
 echo "Scanning for broken symlinks in $TARGET_DIR..."
 
@@ -33,12 +33,27 @@ for file; do
         if [ -f "$TARGET" ] && [ "$CONTENT" != "$(basename "$file")" ]; then
             # Verify the source is NOT an ELF binary (0x7F ELF)
             if ! head -c 4 "$file" | grep -q "ELF"; then
-                echo "Fixing symlink: $file -> $CONTENT"
+                echo "Fixing broken text-symlink: $file -> $CONTENT"
                 rm "$file"
                 ln -s "$CONTENT" "$file"
             fi
         fi
     fi
 done' bash {} +
+
+# Specific Force-Fix for critical missing symlinks (e.g. librt.so, libm.so)
+# These are often missing entirely or broken in various sysroots
+for lib in "librt" "libm" "libpthread" "libdl"; do
+    if [ ! -f "usr/lib/$lib.so" ]; then
+        # Find where the actual .so.X is
+        FOUND_PATH=$(find lib -maxdepth 1 -name "$lib.so.*" | head -n 1)
+        if [ -n "$FOUND_PATH" ]; then
+            SONAME=$(basename "$FOUND_PATH")
+            echo "Restoring critical linker symlink: usr/lib/$lib.so -> ../../lib/$SONAME"
+            mkdir -p usr/lib
+            ln -sf "../../lib/$SONAME" "usr/lib/$lib.so"
+        fi
+    fi
+done
 
 echo "Symlink fix complete."

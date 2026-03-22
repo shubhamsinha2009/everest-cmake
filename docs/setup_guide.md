@@ -27,6 +27,22 @@ Instead of building locally, use your Chromebook as a **Thin Client** to a more 
 
 ---
 
+## 🛡️ Start-over Proof & Self-Healing Setup
+
+The infrastructure is now "start-over proof." If you recreate your container or delete your sysroot, the system will automatically heal itself.
+
+### Self-Healing Features:
+- **Automatic Relocation**: `./ev setup container` now automatically moves the sysroot to `/opt/everest` to ensure CMake policy compliance.
+- **Auto-Fixing Symlinks**: The `fix-symlinks.sh` script now automatically restores critical linker symlinks like `librt.so` using correct relative paths.
+- **Permission Management**: The setup script handles all `sudo` operations and performs a recursive `chown` so the sysroot is immediately ready for development.
+
+### Verified Workflow:
+1.  **Clean State**: `sudo rm -rf /opt/everest/sysroot`
+2.  **Self-Heal**: `./ev setup container` (downloads and fixes everything)
+3.  **Build**: `./ev configure chargesom` (successful configuration)
+
+---
+
 ## ☁️ GitHub Codespaces
 
 1.  Push this entire `everest-workspace` project to GitHub.

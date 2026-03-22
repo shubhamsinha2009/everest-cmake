@@ -8,13 +8,22 @@ LIB_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../common/lib" && pwd)"
 source "$LIB_DIR/env.sh"
 
 COMMAND=${1:-"build"}
-TARGET=${2:-"all"}
-PLATFORM=${3:-"native"}
+TARGET="all"
+PLATFORM="native"
+
+shift || true
+
+for arg in "$@"; do
+    case "$arg" in
+        "chargesom"|"native") PLATFORM="$arg" ;;
+        *) TARGET="$arg" ;;
+    esac
+done
 
 if [ "$PLATFORM" == "chargesom" ]; then
     ev_log "Running Container Build for Charge SOM (Cross-Compile)..."
     BUILD_DIR="$EV_ROOT/build-chargesom-container"
-    CMAKE_ARGS="-DCMAKE_TOOLCHAIN_FILE=$EV_ROOT/cmake/toolchains/toolchain-chargesom.cmake"
+    CMAKE_ARGS="-DCMAKE_TOOLCHAIN_FILE=$EV_ROOT/cmake/toolchains/toolchain-chargesom-container.cmake"
 else
     ev_log "Running Container Build (Native Container)..."
     BUILD_DIR="$EV_ROOT/build-container"
