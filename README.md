@@ -4,9 +4,10 @@ A centralized development environment for EV charger hardware software.
 
 ## 📁 Repository Map
 - **`.devcontainer/`**: Centralized dev environment config.
-- **`repos/minievse`**: Your main project (MiniEVSE).
-- **`repos/everest-core`**: The EVerest framework.
-- **`repos/everest-chargebyte`**: Hardware drivers for ChargeSOM.
+- **`minievse/`**: Your main project (MiniEVSE).
+- **`everest-core/`**: The EVerest framework (Submodule).
+- **`everest-chargebyte/`**: Hardware drivers (Submodule).
+- **`everest-cmake/`**: Common CMake macros (Submodule).
 - **`CMakeLists.txt`**: Top-level build orchestration.
 
 ---

@@ -28,17 +28,22 @@ git submodule update --init --recursive
 ---
 
 ## 3. Developing inside a Submodule
-If you want to edit code in `repos/minievse`, for example:
-1. **Enter the submodule**: `cd repos/minievse`
+If you want to edit code in `everest-core`, for example:
+1. **Enter the submodule**: `cd everest-core`
 2. **Checkout a branch**: `git checkout master` (Submodules often start at a "detached HEAD")
 3. **Make your changes**: Edit, `git add`, `git commit`, `git push origin master`
 4. **Update the Umbrella**:
    ```bash
-   cd ../..         # Go back to workspace root
-   git add repos/minievse
-   git commit -m "chore: update minievse to latest commit"
+   cd ..         # Go back to workspace root (one level up now!)
+   git add everest-core
+   git commit -m "chore: update everest-core to latest commit"
    git push origin master
    ```
+
+---
+
+## 4. Special Case: `minievse`
+Unlike the EVerest core components, **`minievse` is a regular folder**, not a submodule. You can stage and commit its files directly to the root repository.
 
 ---
 

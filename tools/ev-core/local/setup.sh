@@ -31,8 +31,8 @@ source "$EV_ROOT/.venv-host/bin/activate"
 # 3. Install EVerest Tools
 ev_log "Installing EVerest tools from source..."
 pip install --upgrade pip
-pip install -e "$EV_ROOT/repos/everest-core/applications/everest_dev_tool"
-pip install -e "$EV_ROOT/repos/everest-core/applications/utils/ev-dev-tools"
+pip install -e "$EV_ROOT/everest-core/applications/everest_dev_tool"
+pip install -e "$EV_ROOT/everest-core/applications/utils/ev-dev-tools"
 
 ev_log "Host setup complete!"
 ev_log "To activate your environment, run: source .venv-host/bin/activate"

@@ -14,7 +14,7 @@
             "type": "shell",
             "command": "./ev build all chargesom",
             "group": "build",
-            "problemMatcher": "$gcc",
+            "problemMatcher": [],
             "detail": "Build all modules for Charge SOM platform (via ev CLI)."
         },
         {
@@ -22,8 +22,48 @@
             "type": "shell",
             "command": "./ev build ${fileBasenameNoExtension} chargesom",
             "group": "build",
-            "problemMatcher": "$gcc",
+            "problemMatcher": [],
             "detail": "Build the currently open module for Charge SOM platform."
+        },
+        {
+            "label": "Native: Configure (Local/Container)",
+            "type": "shell",
+            "command": "./ev configure native",
+            "group": "build",
+            "problemMatcher": [],
+            "detail": "Configure for native x86 build (on host or in container)."
+        },
+        {
+            "label": "Native: Build All (Local/Container)",
+            "type": "shell",
+            "command": "./ev build all native",
+            "group": "build",
+            "problemMatcher": [],
+            "detail": "Build all modules for native x86 platform."
+        },
+        {
+            "label": "Charge SOM: Full Container Setup (Self-Healing)",
+            "type": "shell",
+            "command": "bash tools/ev-core/container/setup.sh",
+            "group": "build",
+            "problemMatcher": [],
+            "detail": "Re-run the container setup script to fix symlinks, permissions and sysroot."
+        },
+        {
+            "label": "Clean: Delete All Build Directories",
+            "type": "shell",
+            "command": "rm -rf build-*",
+            "group": "build",
+            "problemMatcher": [],
+            "detail": "Completely remove all build-host, build-container, etc. directories."
+        },
+        {
+            "label": "Sync: Update All Submodules",
+            "type": "shell",
+            "command": "git submodule update --init --recursive",
+            "group": "build",
+            "problemMatcher": [],
+            "detail": "Pull latest changes for everest-core and other submodules."
         }
     ]
 }

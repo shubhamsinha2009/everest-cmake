@@ -3,7 +3,7 @@
 ## 📦 What is a Git Submodule?
 A submodule is just a "repository link" inside another repository. 
 
-For your EVerest project, it means your **Umbrella Workspace** tracks the *version* of `everest-core` and `minievse` that you are using, without cluttering the main project with thousands of files.
+For your EVerest project, it means your **Umbrella Workspace** tracks the *version* of `everest-core` and other components as submodules, while keeping your main `minievse` project as a direct folder.
 
 ---
 
@@ -12,7 +12,7 @@ For your EVerest project, it means your **Umbrella Workspace** tracks the *versi
 | **Pros** | **Cons** |
 | :--- | :--- |
 | **Atomic Commits**: Link specific versions. | **Extra Steps**: Need `git submodule update`. |
-| **No Duplication**: One build for all repos. | **Detached HEAD**: Confusing for beginners. |
+| **Hybrid Power**: Mix folders and submodules. | **Detached HEAD**: Confusing for beginners. |
 | **Onboarding**: "Zero to Dev" in 1 minute. |  |
 
 ---
@@ -21,4 +21,4 @@ For your EVerest project, it means your **Umbrella Workspace** tracks the *versi
 
 - **Update everything**: `git submodule update --init --recursive`
 - **When cloning for the first time**: `git clone --recursive <URL>`
-- **Switching branches**: Inside a repo (`repos/minievse`), you can use `git checkout main` just like usual.
+- **Switching branches**: Inside a submodule (e.g., `everest-core`), you can use `git checkout master` just like usual.
