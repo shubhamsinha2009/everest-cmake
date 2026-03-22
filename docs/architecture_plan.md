@@ -5,8 +5,10 @@ The **Umbrella Workspace** is the cleanest way to manage multi-repo EVerest deve
 ## 🏗️ Structure
 ```text
 everest-workspace/
-├── build-local/        <-- x86 builds
-├── build-chargesom/    <-- aarch64 builds
+├── build-host/                 <-- Native x86 builds (Host)
+├── build-chargesom-host/       <-- Cross-compile (Host)
+├── build-container/            <-- Native x86 builds (Container)
+├── build-chargesom-container/  <-- Cross-compile (Container)
 ├── .devcontainer/      <-- Centralized environment
 ├── repos/              <-- Submodule-managed code
 │   ├── everest-core

@@ -13,7 +13,7 @@ PLATFORM=${3:-"native"}
 
 if [ "$PLATFORM" == "chargesom" ]; then
     ev_log "Running Container Build for Charge SOM (Cross-Compile)..."
-    BUILD_DIR="$EV_ROOT/build-chargesom"
+    BUILD_DIR="$EV_ROOT/build-chargesom-container"
     CMAKE_ARGS="-DCMAKE_TOOLCHAIN_FILE=$EV_ROOT/cmake/toolchains/toolchain-chargesom.cmake"
 else
     ev_log "Running Container Build (Native Container)..."

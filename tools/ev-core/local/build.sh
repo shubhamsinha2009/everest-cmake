@@ -11,21 +11,31 @@ ev_log "Running Native Host Build..."
 
 COMMAND=${1:-"build"}
 TARGET=${2:-"all"}
-BUILD_DIR="$EV_ROOT/build-host"
+PLATFORM=${3:-"native"}
+
+if [ "$PLATFORM" == "chargesom" ]; then
+    ev_log "Running Host Build for Charge SOM (Cross-Compile)..."
+    BUILD_DIR="$EV_ROOT/build-chargesom-host"
+    CMAKE_ARGS="-DCMAKE_TOOLCHAIN_FILE=$EV_ROOT/cmake/toolchains/toolchain-chargesom.cmake"
+else
+    ev_log "Running Native Host Build..."
+    BUILD_DIR="$EV_ROOT/build-host"
+    CMAKE_ARGS=""
+fi
 
 mkdir -p "$BUILD_DIR"
 
 case "$COMMAND" in
     "configure")
-        ev_log "Configuring for host..."
+        ev_log "Configuring for $PLATFORM on host..."
         cd "$BUILD_DIR"
-        cmake -DCMAKE_INSTALL_PREFIX=/usr ..
+        cmake $CMAKE_ARGS -DCMAKE_INSTALL_PREFIX=/usr ..
         ;;
     "build")
-        ev_log "Building $TARGET for host..."
+        ev_log "Building $TARGET for $PLATFORM on host..."
         cd "$BUILD_DIR"
         if [ ! -f Makefile ] && [ ! -f build.ninja ]; then
-            cmake -DCMAKE_INSTALL_PREFIX=/usr ..
+            cmake $CMAKE_ARGS -DCMAKE_INSTALL_PREFIX=/usr ..
         fi
         cmake --build . --target "$TARGET" -j$(nproc)
         ;;

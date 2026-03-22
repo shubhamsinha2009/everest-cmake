@@ -25,9 +25,9 @@ A centralized development environment for EV charger hardware software.
 ## 🛠️ Development Tasks
 
 - **Build for Laptop (x86)**:
-  `cmake -B build-local -S . && cmake --build build-local`
+  `./ev build native` (uses `build-host` or `build-container`)
 - **Build for Charge-SOM (aarch64)**:
-  `cmake -B build-chargesom -S . -DCMAKE_TOOLCHAIN_FILE=.devcontainer/toolchain-chargesom.cmake && cmake --build build-chargesom`
+  `./ev build chargesom` (uses `build-chargesom-host` or `build-chargesom-container`)
 
 ---
 
