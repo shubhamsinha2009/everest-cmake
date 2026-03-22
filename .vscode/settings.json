@@ -2,5 +2,6 @@
   "git.autofetch": true,
   "git.recurseSubmodules": true,
   "git.enableSmartCommit": true,
-  "git.confirmSync": false
+  "git.confirmSync": false,
+  "python.defaultInterpreterPath": "/workspace/build-container/venv/bin/python"
 }

@@ -23,7 +23,8 @@ Add these to your `.vscode/settings.json` to automate common tasks:
   "git.autofetch": true,
   "git.recurseSubmodules": true,
   "git.enableSmartCommit": true,
-  "git.confirmSync": false
+  "git.confirmSync": false,
+  "python.defaultInterpreterPath": "/workspace/build-container/venv/bin/python"
 }
 ```
 
@@ -70,5 +71,14 @@ git submodule update --remote --recursive
 1. Go into the submodule, commit, and push.
 2. Go to the parent repo, stage the submodule change, and commit.
 
-> [!WARNING]
 > **Detached HEAD**: Git submodules often land in a "detached HEAD" state. If you plan to make changes, remember to `git checkout main` (or your target branch) inside the submodule first.
+
+---
+
+## 5. Hybrid Mono/Poly-repo Architecture
+
+Our workspace uses a **Hybrid** model:
+- **Direct Folders** (`minievse`): These are standard folders inside the parent repository. Treat them like regular code; stage and commit them directly.
+- **Submodules** (`everest-core`, etc.): These are external pointers. Use the submodule workflows described above.
+
+This gives us full control over custom project code while keeping the open-source core easy to update.

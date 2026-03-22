@@ -10,10 +10,10 @@ everest-workspace/
 ├── build-container/            <-- Native x86 builds (Container)
 ├── build-chargesom-container/  <-- Cross-compile (Container)
 ├── .devcontainer/      <-- Centralized environment
-├── repos/              <-- Submodule-managed code
-│   ├── everest-core
-│   ├── minievse
-│   └── everest-chargebyte
+├── everest-core/       <-- EVerest Core (Submodule)
+├── everest-chargebyte/ <-- Chargebyte logic (Submodule)
+├── everest-cmake/      <-- Common CMake (Submodule)
+├── minievse/           <-- Custom project (Direct Folder)
 ├── CMakeLists.txt      <-- Top-level orchestration
 └── docker-compose.yml  <-- Core MQTT services
 ```
