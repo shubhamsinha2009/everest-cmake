@@ -1,30 +1,27 @@
-# Freelance Effort Tracker - EVerest Workspace
+# Freelance Effort Tracker - EVerest EV Charger Project
 
-This table tracks the efforts for freelancing work on the EVerest project, aligned with the repository's development timeline.
+This table tracks the efforts for development of the EVerest-based EV Charger system.
 
 | Name | Date | Hours | Task Description |
 | :--- | :--- | :--- | :--- |
-| **Vishu Mangla** | 14-03-26 | 4 | Initial project setup and environment configuration. |
-| **Vishu Mangla** | 15-03-26 | 2 | Fine-tuning workspace folders and folder structure. |
-| **Vishu Mangla** | 20-03-26 | 4 | Development of dev container and linking repo code. |
-| **Vishu Mangla** | 21-03-26 | 6 | Overall configuration and setup for tool communication. |
-| | **Vishu Subtotal** | **16** | **Role: Development** |
+| **Vishu Mangla** | 14-03-26 | 4 | EV Charger codebase initialization and OS environment setup. |
+| **Vishu Mangla** | 15-03-26 | 2 | Fine-tuning workspace pathing for EVerest modules. |
+| **Vishu Mangla** | 20-03-26 | 4 | Development of dev container for Charge SOM firmware prep. |
+| **Vishu Mangla** | 21-03-26 | 6 | System configuration and communication setup for MQTT services. |
+| | **Vishu Subtotal** | **16** | **Role: Development & Configuration** |
 | --- | --- | --- | --- |
-| **Shubham K. Sinha** | 14-03-26 | 4 | Overall workspace architecture design and umbrella repo coding. |
+| **Shubham K. Sinha** | 14-03-26 | 4 | Overall firmware architecture design and umbrella repo development. |
 | **Shubham K. Sinha** | 15-03-26 | 4 | Coding repo sub-folders and modular build scripts. |
-| **Shubham K. Sinha** | 19-03-26 | 10 | Development of dev container layers and build tools. |
-| **Shubham K. Sinha** | 20-03-26 | 10 | Coding Docker Compose setup and MQTT bridge. |
+| **Shubham K. Sinha** | 19-03-26 | 6 | Development of dev container layers and build tools. |
+| **Shubham K. Sinha** | 20-03-26 | 10 | Coding Docker Compose setup and MQTT bridge service. |
 | **Shubham K. Sinha** | 21-03-26 | 10 | Fixing build targets and ensuring setup stays permanent. |
 | **Shubham K. Sinha** | 22-03-26 | 3.5 | Coding container-only build refactors and effort tracker. |
-| | **Shubham Subtotal** | **41.5** | **Role: Development** |
+| | **Shubham Subtotal** | **37.5** | **Role: Firmware & Systems Engineering** |
 | --- | --- | --- | --- |
-| **GRAND TOTAL** | | **57.5** | **Total Efforts for EVerest Project** |
+| **GRAND TOTAL** | | **53.5** | **Total Project Efforts** |
 
 ## Summary of Key Achievements
-- **Workspace Development**: Robust umbrella repo with integrated sub-repositories (matches Git history for 21-03-26).
-- **Environment Implementation**: Verified dev container consistency for Charge SOM builds (matches Git history for 20/21-03-26).
-- **System Configuration**: Optimized build target management and environment paths.
-- **Service Integration**: Automated setup using Docker Compose and MQTT.
-
-> [!NOTE]
-> All tasks listed here are verified against the repository's commit logs and the development timeline established during the project setup.
+- **EVerest Integration**: Standardized the multi-repo umbrella structure for the charger.
+- **Charge SOM Builds**: Fully operational cross-compilation toolchain for the SOM hardware.
+- **Service Orchestration**: Automated internal charger communication via Docker and MQTT.
+- **Environment Management**: Reliable, persistent development environment for all developers.

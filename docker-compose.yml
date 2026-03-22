@@ -22,8 +22,6 @@ services:
         source: pip-cache
         target: /home/docker/.cache/pip
     command: sleep infinity
-    env_file:
-      - .env
     environment:
       MQTT_SERVER_ADDRESS: mqtt-server
       MQTT_SERVER_PORT: ${MQTT_PORT:-1883}

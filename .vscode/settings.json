@@ -1,0 +1,6 @@
+{
+  "git.autofetch": true,
+  "git.recurseSubmodules": true,
+  "git.enableSmartCommit": true,
+  "git.confirmSync": false
+}
