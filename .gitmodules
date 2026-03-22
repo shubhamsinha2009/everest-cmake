@@ -1,9 +1,9 @@
-[submodule "repos/everest-core"]
-	path = repos/everest-core
+[submodule "everest-core"]
+	path = everest-core
 	url = https://github.com/shubhamsinha2009/EVerest.git
-[submodule "repos/everest-chargebyte"]
-	path = repos/everest-chargebyte
+[submodule "everest-chargebyte"]
+	path = everest-chargebyte
 	url = https://github.com/shubhamsinha2009/everest-chargebyte.git
-[submodule "repos/everest-cmake"]
-	path = repos/everest-cmake
+[submodule "everest-cmake"]
+	path = everest-cmake
 	url = https://github.com/EVerest/everest-cmake.git
