@@ -4,7 +4,8 @@ FROM ghcr.io/everest/everest-ci/dev-env-base:v1.5.4
 USER root
 
 # Install Essential Build Tools and Framework Dependencies (from everest-core)
-RUN apt-get update && apt-get install -y \
+RUN dpkg --add-architecture arm64 && \
+    apt-get update && apt-get install -y \
     autoconf-archive \
     libtool \
     pkg-config \
@@ -34,6 +35,7 @@ RUN apt-get update && apt-get install -y \
     python3-dev \
     python3-venv \
     libpython3-dev \
+    libpython3-dev:arm64 \
     && sed -i -e 's/# en_US.UTF-8 UTF-8/en_US.UTF-8 UTF-8/' /etc/locale.gen \
     && dpkg-reconfigure --frontend=noninteractive locales \
     && update-locale LANG=en_US.UTF-8

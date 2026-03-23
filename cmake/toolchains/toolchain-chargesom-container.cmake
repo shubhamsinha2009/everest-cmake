@@ -1,13 +1,15 @@
 set(CMAKE_SYSTEM_NAME Linux)
 set(CMAKE_SYSTEM_PROCESSOR aarch64)
 
-# Force FindPython3 to use the host Python 3.11 for build-time tools (virtualenv)
-# Constant paths inside the Dev Container for development components.
-# This prevents it getting confused by the sysroot during cross-compilation.
+# Force FindPython3 to use the arm64 Python 3.11 for target compilation
+# We point to the base headers so version checks succeed.
 set(Python3_INCLUDE_DIR "/usr/include/python3.11")
-set(Python3_LIBRARY "/usr/lib/x86_64-linux-gnu/libpython3.11.so")
+set(Python3_LIBRARY "/usr/lib/aarch64-linux-gnu/libpython3.11.so")
 set(Python3_LIBRARIES "${Python3_LIBRARY}")
-set(Python3_INCLUDE_DIRS "${Python3_INCLUDE_DIR}")
+set(Python3_INCLUDE_DIRS "/usr/include" "/usr/include/python3.11" "/usr/include/aarch64-linux-gnu/python3.11")
+
+# Also set the executable to the host python for build-time tools
+set(Python3_EXECUTABLE "/usr/bin/python3")
 
 set(Python3_Development_FOUND TRUE)
 set(Python3_Development.Module_FOUND TRUE)
@@ -37,8 +39,8 @@ else()
     set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -s")
 endif()
 
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -L${CMAKE_SYSROOT}/usr/lib")
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -L${CMAKE_SYSROOT}/usr/lib")
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -L${CMAKE_SYSROOT}/usr/lib -idirafter /usr/include")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -L${CMAKE_SYSROOT}/usr/lib -idirafter /usr/include")
 
 set(ENV{PKG_CONFIG_PATH} "${CMAKE_SYSROOT}/usr/lib/pkgconfig:$ENV{PKG_CONFIG_PATH}")
 
