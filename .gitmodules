@@ -6,4 +6,4 @@
 	url = https://github.com/shubhamsinha2009/everest-chargebyte.git
 [submodule "everest-cmake"]
 	path = everest-cmake
-	url = https://github.com/EVerest/everest-cmake.git
+	url = https://github.com/shubhamsinha2009/everest-cmake.git
