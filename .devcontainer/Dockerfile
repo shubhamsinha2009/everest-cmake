@@ -90,9 +90,9 @@ RUN apt-get update && apt-get install -y sudo \
     && echo "${USERNAME} ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/${USERNAME} \
     && chmod 0440 /etc/sudoers.d/${USERNAME}
 
-# Pre-create CPM cache directory and set ownership
-RUN mkdir -p /home/${USERNAME}/.cache/cpm \
-    && chown -R ${USER_UID}:${USER_GID} /home/${USERNAME}/.cache
+# Pre-create all necessary cache directories and set ownership of the entire home
+RUN mkdir -p /home/${USERNAME}/.cache/cpm /home/${USERNAME}/.cache/pip \
+    && chown -R ${USER_UID}:${USER_GID} /home/${USERNAME}
 
 ENV PATH="/home/docker/.local/bin:${PATH}"
 

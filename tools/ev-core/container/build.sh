@@ -13,10 +13,24 @@ PLATFORM="native"
 
 shift || true
 
+EXTRA_ARGS=()
 for arg in "$@"; do
     case "$arg" in
         "chargesom"|"native") PLATFORM="$arg" ;;
-        *) TARGET="$arg" ;;
+        -j*)
+            EV_PARALLEL_JOBS="${arg#-j}" # Handle -jN
+            if [ -z "$EV_PARALLEL_JOBS" ]; then
+                # Handle cases like -j 4 (though -j4 is more common)
+                EV_PARALLEL_JOBS="auto" # Will be handled by next arg? No, let's keep it simple for now and only supporting -jN
+            fi
+            ;;
+        *) 
+            if [[ "$arg" == -* ]]; then
+                EXTRA_ARGS+=("$arg")
+            else
+                TARGET="$arg"
+            fi
+            ;;
     esac
 done
 
@@ -44,7 +58,22 @@ case "$COMMAND" in
         if [ ! -f Makefile ] && [ ! -f build.ninja ]; then
              cmake $CMAKE_ARGS -DCMAKE_INSTALL_PREFIX=/usr ..
         fi
-        cmake --build . --target "$TARGET" -j$(nproc)
+        # Determine parallel jobs: honor EV_PARALLEL_JOBS (from env or -j flag), 
+        # otherwise use reasonable default for a 6-8GB RAM machine.
+        if [ -n "$EV_PARALLEL_JOBS" ] && [ "$EV_PARALLEL_JOBS" != "auto" ]; then
+            JOBS="$EV_PARALLEL_JOBS"
+        else
+            NPROC=$(nproc)
+            if [ "$PLATFORM" == "native" ] && [ "$NPROC" -gt 4 ]; then
+                # Cap native builds at 4 jobs by default to avoid OOM on 8-core/8GB machines
+                JOBS=4
+            else
+                JOBS=$NPROC
+            fi
+        fi
+
+        ev_log "Building $TARGET for $PLATFORM (Jobs: $JOBS)..."
+        cmake --build . --target "$TARGET" -j"$JOBS" "${EXTRA_ARGS[@]}"
         ;;
     "clean")
         ev_log "Cleaning container build directory ($PLATFORM)..."
