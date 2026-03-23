@@ -44,19 +44,31 @@ else
     CMAKE_ARGS=""
 fi
 
+# Enable ccache if available
+if command -v ccache >/dev/null 2>&1; then
+    CMAKE_ARGS="$CMAKE_ARGS -DCMAKE_CXX_COMPILER_LAUNCHER=ccache -DCMAKE_C_COMPILER_LAUNCHER=ccache"
+fi
+
+# Use Ninja if available
+GENERATOR_ARGS=""
+if command -v ninja >/dev/null 2>&1; then
+    GENERATOR_ARGS="-G Ninja"
+fi
+
 mkdir -p "$BUILD_DIR"
 
 case "$COMMAND" in
     "configure")
-        ev_log "Configuring for $PLATFORM..."
+        ev_log "Configuring for $PLATFORM (Generator: ${GENERATOR_ARGS:-"Default"})..."
         cd "$BUILD_DIR"
-        cmake $CMAKE_ARGS -DCMAKE_INSTALL_PREFIX=/usr ..
+        cmake $GENERATOR_ARGS $CMAKE_ARGS -DCMAKE_INSTALL_PREFIX=/usr ..
         ;;
     "build")
-        ev_log "Building $TARGET for $PLATFORM..."
         cd "$BUILD_DIR"
+        # If generator changed or directory is empty, re-configure
         if [ ! -f Makefile ] && [ ! -f build.ninja ]; then
-             cmake $CMAKE_ARGS -DCMAKE_INSTALL_PREFIX=/usr ..
+             ev_log "First time build or generator missing, configuring..."
+             cmake $GENERATOR_ARGS $CMAKE_ARGS -DCMAKE_INSTALL_PREFIX=/usr ..
         fi
         # Determine parallel jobs: honor EV_PARALLEL_JOBS (from env or -j flag), 
         # otherwise use reasonable default for a 6-8GB RAM machine.

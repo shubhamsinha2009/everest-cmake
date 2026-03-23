@@ -9,9 +9,12 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(everest-cmake_DIR "${CMAKE_SOURCE_DIR}/everest-cmake" CACHE PATH "Path to everest-cmake")
 set(CMAKE_MODULE_PATH "${everest-cmake_DIR}" "${everest-cmake_DIR}/cmake" ${CMAKE_MODULE_PATH})
 
-# Manually include CPM to ensure it's available globally for all subprojects
-# This fixes the "Unknown command CPMAddPackage" error without touching submodules.
+# Manually include CPM and ccache to ensure they are available globally
 include("${everest-cmake_DIR}/3rd_party/CPM.cmake")
+include("${everest-cmake_DIR}/ccache.cmake")
+
+# Set persistent CPM source cache
+set(CPM_SOURCE_CACHE "/home/docker/.cache/CPM" CACHE PATH "CPM source cache")
 
 # Generate version information at the root level for ev-cli module loaders
 # This ensures that version_information.hpp is placed in the root build folder
