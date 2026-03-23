@@ -59,7 +59,7 @@ RUN git clone --depth 1 -b v1.2.3 https://github.com/palacaze/sigslot.git /tmp/s
     && rm -rf /tmp/sigslot
 
 # 3. Install ra-utils (Required by CbChargeSOMDriver)
-RUN git clone --depth 1 -b v0.9.0 https://github.com/chargebyte/ra-utils.git /tmp/ra-utils \
+RUN git clone --depth 1 -b v0.8.1 https://github.com/chargebyte/ra-utils.git /tmp/ra-utils \
     && cd /tmp/ra-utils \
     && mkdir build && cd build \
     && cmake .. \
