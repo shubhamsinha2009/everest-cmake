@@ -13,12 +13,13 @@ macro(ev_create_python_venv)
     if(${EV_CREATE_PYTHON_VENV_IS_DIRECTORY_PYTHON_VENV})
         message(FATAL_ERROR "Directory is already a python venv: ${EV_CREATE_PYTHON_VENV_PATH_TO_VENV}")
     endif()
-    find_package(Python3
-        REQUIRED
-        COMPONENTS
-            Interpreter
-            Development
-    )
+    # When cross-compiling, only need the host Interpreter to create the venv.
+    # Requiring Development fails if host/target Python versions differ (e.g. 3.11 host, 3.10 sysroot).
+    if(CMAKE_CROSSCOMPILING)
+        find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    else()
+        find_package(Python3 REQUIRED COMPONENTS Interpreter Development)
+    endif()
     set(EV_CREATE_PYTHON_VENV_SYSTEM_SITE_PACKAGES_FLAG "")
     if(${EV_CREATE_PYTHON_VENV_INCLUDE_SYSTEM_SITE_PACKAGES})
         set(EV_CREATE_PYTHON_VENV_SYSTEM_SITE_PACKAGES_FLAG "--system-site-packages")
@@ -52,12 +53,11 @@ macro(ev_activate_python_venv)
     set(ENV{VIRTUAL_ENV} "${EV_ACTIVATE_PYTHON_VENV_PATH_TO_VENV}")
     set(Python3_FIND_VIRTUALENV ONLY)
     unset(Python3_EXECUTABLE)
-    find_package(Python3
-        REQUIRED
-        COMPONENTS
-            Interpreter
-            Development
-    )
+    if(CMAKE_CROSSCOMPILING)
+        find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    else()
+        find_package(Python3 REQUIRED COMPONENTS Interpreter Development)
+    endif()
     message(STATUS "Activated python venv: Python3_EXECUTABLE: ${Python3_EXECUTABLE}")
 endmacro()
 
@@ -65,12 +65,11 @@ macro(ev_deactivate_python_venv)
     unset(ENV{VIRTUAL_ENV})
     unset(Python3_EXECUTABLE)
     set(Python3_FIND_VIRTUALENV STANDARD)
-    find_package(Python3
-        REQUIRED
-        COMPONENTS
-            Interpreter
-            Development
-    )
+    if(CMAKE_CROSSCOMPILING)
+        find_package(Python3 REQUIRED COMPONENTS Interpreter)
+    else()
+        find_package(Python3 REQUIRED COMPONENTS Interpreter Development)
+    endif()
     message(STATUS "Deactivated python venv: Python3_EXECUTABLE: ${Python3_EXECUTABLE}")
 endmacro()
 
